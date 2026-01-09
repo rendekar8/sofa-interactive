@@ -1085,6 +1085,7 @@ footer {
 }
 
 /* Careers Page Styles */
+/* Careers Page Styles */
 .careers-page-section {
     padding: 8rem 2rem;
     max-width: 1200px;
@@ -1115,6 +1116,8 @@ footer {
     border: 1px solid var(--glass-border);
     transition: 0.3s ease;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .job-card h3 {
@@ -1126,27 +1129,83 @@ footer {
 .job-card p {
     font-size: 0.95rem;
     opacity: 0.8;
+    margin-bottom: 1rem;
+    flex-grow: 1;
 }
 
-/* Closed State */
-.job-card.closed {
-    opacity: 0.6;
-    /* Dimmed */
-    filter: grayscale(0.5);
-    /* Slightly desaturated */
-    pointer-events: none;
-    /* Not clickable if we had links */
-}
-
+/* Status Badge */
 .status-badge {
     position: absolute;
     top: 0;
     right: 0;
-    background: var(--accent-red);
     color: #fff;
     padding: 0.3rem 0.8rem;
     font-size: 0.75rem;
     font-weight: 700;
     border-bottom-left-radius: 12px;
     box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.badge-open {
+    background-color: #4cd964;
+}
+
+.badge-closed {
+    background-color: var(--accent-red);
+}
+
+/* Open Card */
+.job-card.open {
+    opacity: 1.0;
+    border: 1px solid rgba(76, 217, 100, 0.5);
+    box-shadow: 0 0 15px rgba(76, 217, 100, 0.1);
+}
+
+/* Closed Card */
+.job-card.closed {
+    opacity: 0.7;
+}
+
+/* Job Tags */
+.job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: var(--accent-orange);
+    border: 1px solid var(--glass-border);
+}
+
+/* Apply Button */
+.btn-apply {
+    display: block;
+    width: 100%;
+    background: var(--accent-red);
+    color: white;
+    text-align: center;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: auto;
+}
+
+.btn-apply:hover {
+    background: #ff4500;
+    transform: translateY(-2px);
+}
+
+.apply-subtitle {
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 0.5rem;
+    opacity: 0.6;
+    margin-bottom: 0;
 }
