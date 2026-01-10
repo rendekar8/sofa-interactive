@@ -115,4 +115,22 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+
+    // Scroll-Aware Navbar
+    let lastScrollY = window.scrollY;
+    const navbar = document.querySelector('.navbar');
+
+    window.addEventListener('scroll', () => {
+        if (!navbar) return;
+
+        if (window.scrollY > lastScrollY && window.scrollY > 100) {
+            // Scrolling Down
+            navbar.classList.add('hidden');
+        } else {
+            // Scrolling Up
+            navbar.classList.remove('hidden');
+        }
+        lastScrollY = window.scrollY;
+    });
 });
