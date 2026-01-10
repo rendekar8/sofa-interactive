@@ -22,79 +22,81 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Carousel Logic
-    const slides = Array.from(track.children);
-    const nextBtn = document.getElementById('nextBtn');
-    const prevBtn = document.getElementById('prevBtn');
+    if (track) {
+        const slides = Array.from(track.children);
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
 
-    let currentIndex = 0;
+        let currentIndex = 0;
 
-    const updateCarousel = () => {
-        const slideWidth = slides[0].getBoundingClientRect().width;
-        track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
-    };
+        const updateCarousel = () => {
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+        };
 
-    if (nextBtn && prevBtn) {
-        nextBtn.addEventListener('click', () => {
-            if (currentIndex < slides.length - 1) {
-                currentIndex++;
-                updateCarousel();
-            } else {
-                // Loop back to start
-                currentIndex = 0;
-                updateCarousel();
-            }
+        if (nextBtn && prevBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (currentIndex < slides.length - 1) {
+                    currentIndex++;
+                    updateCarousel();
+                } else {
+                    // Loop back to start
+                    currentIndex = 0;
+                    updateCarousel();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateCarousel();
+                } else {
+                    // Loop to end
+                    currentIndex = slides.length - 1;
+                    updateCarousel();
+                }
+            });
+        }
+
+        // Handle Window Resize to reset position
+        window.addEventListener('resize', updateCarousel);
+
+        // Touch Slider Logic
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        track.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
         });
 
-        prevBtn.addEventListener('click', () => {
-            if (currentIndex > 0) {
-                currentIndex--;
-                updateCarousel();
-            } else {
-                // Loop to end
-                currentIndex = slides.length - 1;
-                updateCarousel();
-            }
+        track.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
         });
+
+        const handleSwipe = () => {
+            if (touchEndX < touchStartX - 50) {
+                // Swiped Left -> Next Slide
+                if (currentIndex < slides.length - 1) {
+                    currentIndex++;
+                    updateCarousel();
+                } else {
+                    currentIndex = 0; // Loop to start
+                    updateCarousel();
+                }
+            }
+            if (touchEndX > touchStartX + 50) {
+                // Swiped Right -> Prev Slide
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateCarousel();
+                } else {
+                    currentIndex = slides.length - 1; // Loop to end
+                    updateCarousel();
+                }
+            }
+        };
     }
-
-    // Handle Window Resize to reset position
-    window.addEventListener('resize', updateCarousel);
-
-    // Touch Slider Logic
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    track.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-    });
-
-    track.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    });
-
-    const handleSwipe = () => {
-        if (touchEndX < touchStartX - 50) {
-            // Swiped Left -> Next Slide
-            if (currentIndex < slides.length - 1) {
-                currentIndex++;
-                updateCarousel();
-            } else {
-                currentIndex = 0; // Loop to start
-                updateCarousel();
-            }
-        }
-        if (touchEndX > touchStartX + 50) {
-            // Swiped Right -> Prev Slide
-            if (currentIndex > 0) {
-                currentIndex--;
-                updateCarousel();
-            } else {
-                currentIndex = slides.length - 1; // Loop to end
-                updateCarousel();
-            }
-        }
-    };
 
     // Hamburger Menu Logic
     const hamburger = document.querySelector('.hamburger');
