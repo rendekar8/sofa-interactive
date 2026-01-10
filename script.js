@@ -60,6 +60,42 @@ document.addEventListener('DOMContentLoaded', () => {
     // Handle Window Resize to reset position
     window.addEventListener('resize', updateCarousel);
 
+    // Touch Slider Logic
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    track.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+
+    track.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    });
+
+    const handleSwipe = () => {
+        if (touchEndX < touchStartX - 50) {
+            // Swiped Left -> Next Slide
+            if (currentIndex < slides.length - 1) {
+                currentIndex++;
+                updateCarousel();
+            } else {
+                currentIndex = 0; // Loop to start
+                updateCarousel();
+            }
+        }
+        if (touchEndX > touchStartX + 50) {
+            // Swiped Right -> Prev Slide
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarousel();
+            } else {
+                currentIndex = slides.length - 1; // Loop to end
+                updateCarousel();
+            }
+        }
+    };
+
     // Hamburger Menu Logic
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
