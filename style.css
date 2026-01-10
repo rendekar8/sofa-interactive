@@ -1352,3 +1352,18 @@ footer {
 .nav-links a {
     min-height: 44px;
 }
+
+/* Mobile Carousel Fix */
+@media (max-width: 768px) {
+    .news-carousel-container {
+        padding: 2rem 1rem;
+    }
+
+    .news-card {
+        padding: 0 1rem;
+        /* Ensure it takes full width of the container minus padding */
+        min-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
