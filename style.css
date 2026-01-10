@@ -1209,3 +1209,146 @@ footer {
     opacity: 0.6;
     margin-bottom: 0;
 }
+
+/* Responsive / Mobile Design */
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+
+    /* Navbar Mobile */
+    .hamburger {
+        display: block;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 1rem 1.5rem;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 1rem;
+        background: var(--bg-color);
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 1rem;
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Global Typography */
+    .hero h1,
+    .section-title,
+    .game-page-title,
+    .blog-title,
+    .careers h2 {
+        font-size: 2.2rem;
+    }
+
+    /* Reduced Padding */
+    .hero,
+    section,
+    .careers-page-section,
+    .studio-section,
+    .blog-container,
+    .game-details-container {
+        padding: 3rem 1.5rem;
+    }
+
+    /* Grids to Single Column */
+    .games-grid,
+    .team-grid,
+    .blog-list-grid,
+    .reviews-grid,
+    .job-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Game Details Specifics */
+    .game-top-section {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .media-gallery {
+        order: -1;
+        /* Ensure media is on top */
+    }
+
+    .steam-btn-large {
+        width: 100%;
+    }
+
+    /* Team Detailed Card */
+    .team-card.detailed {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .team-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .team-info>div {
+        justify-content: center;
+    }
+
+    /* Gap adjustments */
+    .newsletter-form {
+        flex-direction: column;
+        gap: 0.5rem;
+        /* Gap between input and button */
+        box-shadow: none;
+    }
+
+    .newsletter-input {
+        border-radius: 8px;
+        width: 100%;
+    }
+
+    .newsletter-btn {
+        border-radius: 8px;
+        width: 100%;
+        padding: 1rem;
+    }
+}
+
+/* Touch Targets */
+.btn,
+.steam-btn-large,
+.newsletter-btn,
+.carousel-btn,
+.nav-links a {
+    min-height: 44px;
+}
