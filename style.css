@@ -191,6 +191,17 @@ section {
     padding: 5rem 2rem;
     max-width: 1200px;
     margin: 0 auto;
+    scroll-margin-top: 100px;
+    /* Prevent navbar occlusion */
+}
+
+/* Navbar Transition */
+.navbar {
+    transition: transform 0.3s ease-in-out;
+}
+
+.navbar.hidden {
+    transform: translateY(-100%);
 }
 
 .section-title {
